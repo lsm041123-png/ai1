@@ -1,0 +1,2093 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>나만의 따뜻한 크리스마스 트리 꾸미기</title>
+  <style>
+    /* =========================================
+       1. 기본 변수 및 테마별 색상 토큰
+    ========================================= */
+    :root {
+      --cream-bg: #fffaf0;
+      --cream-card: #fffdf7;
+      --cream-border: #f0e2cc;
+      --warm-text: #4a3728;
+      --warm-subtext: #8c735f;
+      --accent-red: #d94b4b;
+      --accent-gold: #f2b749;
+      --accent-green: #2f7d57;
+      --shadow-soft: 0 12px 32px rgba(10, 14, 28, 0.28);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+
+      /* 테마 동적 변수 (기본: 겨울 밤) */
+      --page-bg: linear-gradient(180deg, #111930 0%, #1d2b4f 58%, #2a243d 100%);
+      --header-title-color: #fffaf0;
+      --header-title-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+      --badge-bg: rgba(255, 250, 240, 0.15);
+      --badge-border: rgba(255, 232, 189, 0.3);
+      --badge-color: #ffe8bd;
+      --stage-border: rgba(255, 240, 210, 0.22);
+      --stage-sky: linear-gradient(180deg, #131c36 0%, #22345e 62%, #313c63 100%);
+      --hint-bg: rgba(20, 28, 51, 0.55);
+      --hint-color: #fff4dc;
+      --hint-border: rgba(255, 240, 210, 0.28);
+      --hill-back: #7d96b8;
+      --hill-front: #c8daf0;
+      --tree-glow-opacity: 1;
+      --tree-shadow: drop-shadow(0 14px 20px rgba(8, 12, 24, 0.45));
+    }
+
+    /* ☀️ 포근한 낮 테마 */
+    body[data-theme="day"] {
+      --page-bg: linear-gradient(180deg, #7cc6f7 0%, #b5e2fa 55%, #e8f6ff 100%);
+      --header-title-color: #21405c;
+      --header-title-shadow: 0 2px 10px rgba(255, 255, 255, 0.8);
+      --badge-bg: rgba(255, 255, 255, 0.72);
+      --badge-border: rgba(56, 118, 168, 0.25);
+      --badge-color: #235784;
+      --stage-border: rgba(255, 255, 255, 0.85);
+      --stage-sky: linear-gradient(180deg, #6ec1f5 0%, #a8dcf9 58%, #e4f4ff 100%);
+      --hint-bg: rgba(255, 255, 255, 0.82);
+      --hint-color: #2b4865;
+      --hint-border: rgba(110, 170, 215, 0.4);
+      --hill-back: #dceefa;
+      --hill-front: #ffffff;
+      --tree-glow-opacity: 0.72;
+      --tree-shadow: drop-shadow(0 12px 16px rgba(45, 95, 138, 0.22));
+    }
+
+    /* 🌅 노을 저녁 테마 */
+    body[data-theme="sunset"] {
+      --page-bg: linear-gradient(180deg, #4b3869 0%, #a85675 45%, #f09d78 82%, #fbd29d 100%);
+      --header-title-color: #fff8f0;
+      --header-title-shadow: 0 2px 12px rgba(68, 28, 56, 0.45);
+      --badge-bg: rgba(255, 245, 235, 0.22);
+      --badge-border: rgba(255, 224, 194, 0.45);
+      --badge-color: #fff2de;
+      --stage-border: rgba(255, 222, 192, 0.42);
+      --stage-sky: linear-gradient(180deg, #4f3a6e 0%, #b85d79 44%, #f29f79 78%, #ffd7a6 100%);
+      --hint-bg: rgba(74, 39, 68, 0.55);
+      --hint-color: #fff3e6;
+      --hint-border: rgba(255, 218, 185, 0.35);
+      --hill-back: #d99aa3;
+      --hill-front: #fae1da;
+      --tree-glow-opacity: 0.92;
+      --tree-shadow: drop-shadow(0 14px 18px rgba(74, 34, 52, 0.32));
+    }
+
+    /* 🏠 아늑한 거실 테마 */
+    body[data-theme="room"] {
+      --page-bg: linear-gradient(180deg, #5e4433 0%, #4a3426 55%, #38261b 100%);
+      --header-title-color: #fff6e8;
+      --header-title-shadow: 0 2px 10px rgba(38, 22, 12, 0.45);
+      --badge-bg: rgba(255, 236, 209, 0.18);
+      --badge-border: rgba(255, 220, 175, 0.35);
+      --badge-color: #ffe8c8;
+      --stage-border: rgba(245, 219, 184, 0.38);
+      --stage-sky: repeating-linear-gradient(
+        90deg,
+        #f3e3cc 0px,
+        #f3e3cc 28px,
+        #ecd8bc 28px,
+        #ecd8bc 56px
+      );
+      --hint-bg: rgba(74, 52, 36, 0.72);
+      --hint-color: #fff7eb;
+      --hint-border: rgba(255, 232, 200, 0.32);
+      --hill-back: #c49a6c;
+      --hill-front: #a87b4f;
+      --tree-glow-opacity: 1;
+      --tree-shadow: drop-shadow(0 14px 18px rgba(58, 36, 18, 0.34));
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', '맑은 고딕', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--page-bg);
+      color: var(--warm-text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: background 0.6s ease;
+    }
+
+    /* 눈 내리는 배경 캔버스 & 축하 효과 캔버스 */
+    #snowCanvas,
+    #celebrationCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    /* 눈 내리는 배경/트리 통합 캔버스 & 축하 효과 캔버스 */
+    #snowCanvas,
+    #celebrationCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    #snowCanvas {
+      z-index: 12;
+    }
+
+    #celebrationCanvas {
+      z-index: 40;
+    }
+
+    /* =========================================
+       2. 헤더 영역
+    ========================================= */
+    header {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 16px 20px 6px;
+    }
+
+    .app-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--badge-bg);
+      border: 1px solid var(--badge-border);
+      color: var(--badge-color);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+      backdrop-filter: blur(6px);
+      transition: all 0.45s ease;
+    }
+
+    header h1 {
+      color: var(--header-title-color);
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      text-shadow: var(--header-title-shadow);
+      transition: color 0.45s ease, text-shadow 0.45s ease;
+    }
+
+    /* =========================================
+       3. 메인 레이아웃 (반응형)
+    ========================================= */
+    .app-container {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 16px 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (min-width: 900px) {
+      .app-container {
+        flex-direction: row;
+        align-items: stretch;
+        padding: 16px 28px 32px;
+        gap: 28px;
+      }
+    }
+
+    /* =========================================
+       4. 트리 스테이지 (중앙 일러스트 공간)
+    ========================================= */
+    .tree-stage {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      min-height: 460px;
+      flex: 1.25;
+      background: var(--stage-sky);
+      border: 2px solid var(--stage-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      overflow: hidden;
+      padding: 14px 12px 16px;
+      transition: background 0.6s ease, box-shadow 0.5s ease, border-color 0.5s ease;
+    }
+
+    .tree-stage.celebrating {
+      border-color: rgba(255, 219, 128, 0.9);
+      box-shadow: 0 0 45px rgba(255, 206, 102, 0.45), var(--shadow-soft);
+    }
+
+    /* 스테이지 상단: 빠른 배경 전환 바 */
+    .theme-quick-bar {
+      position: relative;
+      z-index: 15;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(255, 250, 240, 0.86);
+      padding: 5px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(240, 226, 204, 0.9);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
+      backdrop-filter: blur(8px);
+    }
+
+    .theme-pill-btn {
+      border: none;
+      background: transparent;
+      color: var(--warm-subtext);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .theme-pill-btn:hover {
+      color: var(--warm-text);
+      background: rgba(242, 183, 73, 0.16);
+    }
+
+    .theme-pill-btn.active {
+      background: var(--accent-red);
+      color: #ffffff;
+      box-shadow: 0 3px 8px rgba(217, 75, 75, 0.35);
+    }
+
+    .quick-bar-divider {
+      width: 1.5px;
+      height: 18px;
+      background: rgba(140, 115, 95, 0.28);
+      align-self: center;
+      margin: 0 2px;
+    }
+
+    .snow-toggle-btn.active {
+      background: #2f7ec4;
+      color: #ffffff;
+      box-shadow: 0 3px 8px rgba(47, 126, 196, 0.35);
+    }
+
+    .snow-control-bar {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      background: var(--cream-card);
+      border: 2px solid var(--cream-border);
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--warm-text);
+    }
+
+    .snow-switch-btn {
+      border: none;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: #e5ddd0;
+      color: var(--warm-subtext);
+    }
+
+    .snow-switch-btn.active {
+      background: #2f7ec4;
+      color: #ffffff;
+      box-shadow: 0 3px 8px rgba(47, 126, 196, 0.3);
+    }
+
+    /* 배경 일러스트 씬 SVG (하늘, 달/해, 구름, 창문, 눈언덕) */
+    .stage-scene-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .scene-group {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    body[data-theme="night"] .scene-night,
+    body[data-theme="day"] .scene-day,
+    body[data-theme="sunset"] .scene-sunset,
+    body[data-theme="room"] .scene-room {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hill-back {
+      fill: var(--hill-back);
+      transition: fill 0.6s ease;
+    }
+
+    .hill-front {
+      fill: var(--hill-front);
+      transition: fill 0.6s ease;
+    }
+
+    /* 구름 천천히 흐르는 애니메이션 */
+    @keyframes cloudDrift {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(18px); }
+    }
+
+    @keyframes cloudDriftReverse {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(-16px); }
+    }
+
+    .cloud-slow {
+      animation: cloudDrift 10s ease-in-out infinite;
+    }
+
+    .cloud-slow-rev {
+      animation: cloudDriftReverse 12s ease-in-out infinite;
+    }
+
+    @keyframes sunPulse {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.07); opacity: 1; }
+    }
+
+    .sun-glow {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: sunPulse 4s ease-in-out infinite;
+    }
+
+    /* 트리 SVG 래퍼 */
+    .tree-svg-wrap {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 390px;
+      aspect-ratio: 400 / 470;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      margin: 4px 0;
+    }
+
+    #christmasTreeSvg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      cursor: pointer;
+      filter: var(--tree-shadow);
+      transition: filter 0.5s ease;
+    }
+
+    #lightsLayer {
+      opacity: var(--tree-glow-opacity);
+      transition: opacity 0.5s ease;
+    }
+
+    /* 안내 힌트 캡슐 */
+    .stage-hint {
+      position: relative;
+      z-index: 6;
+      background: var(--hint-bg);
+      color: var(--hint-color);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--hint-border);
+      backdrop-filter: blur(6px);
+      text-align: center;
+      transition: all 0.45s ease;
+    }
+
+    /* 토스트 알림 */
+    .toast {
+      position: absolute;
+      top: 64px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-14px);
+      z-index: 25;
+      background: rgba(74, 55, 40, 0.94);
+      color: #fffaf0;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.28s ease;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =========================================
+       5. SVG 내부 애니메이션
+    ========================================= */
+    .tree-layer {
+      transition: fill 0.4s ease;
+    }
+
+    @keyframes twinkle {
+      0%, 100% {
+        opacity: 0.42;
+        transform: scale(0.86);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.18);
+      }
+    }
+
+    @keyframes twinkleFast {
+      0%, 100% {
+        opacity: 0.48;
+        transform: scale(0.9);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.32);
+      }
+    }
+
+    .bulb-glow {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: twinkle 1.8s ease-in-out infinite;
+    }
+
+    .celebrating .bulb-glow {
+      animation: twinkleFast 0.85s ease-in-out infinite;
+    }
+
+    @keyframes popIn {
+      0% {
+        transform: scale(0.2);
+        opacity: 0;
+      }
+      70% {
+        transform: scale(1.15);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    /* 바깥쪽 <g transform="translate(x, y)">에는 절대 CSS transform/animation을 주지 않고,
+       안쪽 래퍼(.ornament-inner, .topper-visual, .gift-inner)에만 적용하여 위치 이탈 방지 */
+    .ornament-anchor {
+      cursor: pointer;
+    }
+
+    .ornament-inner {
+      transform-origin: 0px 0px;
+      animation: popIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .ornament-anchor:hover .ornament-inner {
+      transform: scale(1.12);
+      filter: brightness(1.12) drop-shadow(0 0 6px rgba(255, 255, 255, 0.8));
+    }
+
+    @keyframes topperPopIn {
+      0% {
+        transform: scale(0.35);
+        opacity: 0;
+      }
+      70% {
+        transform: scale(1.12);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes topperPulse {
+      0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 6px rgba(255, 224, 130, 0.55));
+      }
+      50% {
+        transform: scale(1.06);
+        filter: drop-shadow(0 0 12px rgba(255, 224, 130, 0.9));
+      }
+    }
+
+    .topper-visual {
+      transform-origin: 0px 0px;
+      animation:
+        topperPopIn 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+        topperPulse 2.6s ease-in-out 0.32s infinite;
+    }
+
+    .gift-anchor {
+      cursor: pointer;
+    }
+
+    .gift-inner {
+      transform-origin: 20px 34px;
+      animation: popIn 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: filter 0.15s ease;
+    }
+
+    .gift-anchor:hover .gift-inner {
+      filter: brightness(1.08);
+    }
+
+    /* =========================================
+       6. 컨트롤 패널 (오른쪽 / 모바일 하단)
+    ========================================= */
+    .control-panel {
+      position: relative;
+      z-index: 15;
+      width: 100%;
+      max-width: 560px;
+      background: var(--cream-bg);
+      border: 2px solid var(--cream-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    @media (min-width: 900px) {
+      .control-panel {
+        width: 405px;
+        max-width: 405px;
+        flex-shrink: 0;
+      }
+    }
+
+    /* 탭 네비게이션 */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #f5ead9;
+      padding: 6px;
+      gap: 4px;
+      border-bottom: 1.5px solid var(--cream-border);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--warm-subtext);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 10px 4px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .tab-btn .tab-ico {
+      font-size: 17px;
+      line-height: 1;
+    }
+
+    .tab-btn.active {
+      background: var(--cream-card);
+      color: var(--warm-text);
+      box-shadow: 0 3px 10px rgba(74, 55, 40, 0.1);
+    }
+
+    /* 탭 콘텐츠 영역 */
+    .tab-content-wrap {
+      padding: 16px;
+      flex: 1;
+      overflow-y: auto;
+      max-height: 390px;
+    }
+
+    @media (min-width: 900px) {
+      .tab-content-wrap {
+        max-height: none;
+      }
+    }
+
+    .tab-pane {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .tab-pane.active {
+      display: flex;
+    }
+
+    .section-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--warm-text);
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .section-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--warm-subtext);
+    }
+
+    /* 색상/옵션 버튼 그리드 */
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .option-grid.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .choice-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 11px;
+      background: var(--cream-card);
+      border: 2px solid var(--cream-border);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--warm-text);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: left;
+    }
+
+    .choice-btn:hover {
+      border-color: #d9bfa0;
+      transform: translateY(-1px);
+    }
+
+    .choice-btn.active {
+      border-color: var(--accent-red);
+      background: #fff3f0;
+      box-shadow: 0 3px 10px rgba(217, 75, 75, 0.14);
+    }
+
+    .color-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
+    }
+
+    /* 오너먼트 카드 버튼 */
+    .ornament-btn {
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      padding: 9px 6px;
+      gap: 5px;
+      font-size: 12px;
+    }
+
+    .ornament-preview {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 빠른 도구 버튼 */
+    .quick-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .soft-btn {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid #e7d5bc;
+      background: #fdf4e3;
+      color: var(--warm-text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .soft-btn:hover {
+      background: #fae9c8;
+      transform: translateY(-1px);
+    }
+
+    /* 하단 메인 액션 바 */
+    .panel-footer {
+      padding: 14px 16px;
+      background: #f8efe0;
+      border-top: 1.5px solid var(--cream-border);
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-reset {
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 2px solid #e0ccb2;
+      background: var(--cream-card);
+      color: var(--warm-text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-reset:hover {
+      background: #f3e6d3;
+    }
+
+    .btn-complete {
+      flex: 1;
+      padding: 13px 18px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, #e05353 0%, #c83b3b 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(200, 59, 59, 0.35);
+      transition: all 0.2s ease;
+    }
+
+    .btn-complete:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(200, 59, 59, 0.45);
+    }
+
+    /* =========================================
+       7. 완성 축하 배너 모달
+    ========================================= */
+    .celebration-banner {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(130%);
+      z-index: 50;
+      width: calc(100% - 32px);
+      max-width: 460px;
+      background: rgba(255, 250, 240, 0.97);
+      border: 2.5px solid var(--accent-gold);
+      border-radius: 22px;
+      padding: 20px 22px;
+      text-align: center;
+      box-shadow: 0 18px 44px rgba(10, 14, 28, 0.45);
+      backdrop-filter: blur(8px);
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .celebration-banner.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .celebration-banner h2 {
+      color: var(--accent-red);
+      font-size: 20px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .celebration-banner p {
+      color: var(--warm-text);
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .btn-close-celebration {
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent-green);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(47, 125, 87, 0.35);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-close-celebration:hover {
+      transform: scale(1.04);
+    }
+  </style>
+</head>
+<body data-theme="night">
+  <!-- 눈 내리는 배경 캔버스 -->
+  <canvas id="snowCanvas"></canvas>
+  <!-- 완성 축하 스파클/컨페티 캔버스 -->
+  <canvas id="celebrationCanvas"></canvas>
+
+  <header>
+    <div class="app-badge">✨ MERRY CHRISTMAS STUDIO</div>
+    <h1>나만의 따뜻한 크리스마스 트리 꾸미기</h1>
+  </header>
+
+  <main class="app-container">
+    <!-- 중앙/좌측: 트리 일러스트 스테이지 -->
+    <section class="tree-stage" id="treeStage">
+      <!-- 상단 빠른 배경 전환 바 -->
+      <div class="theme-quick-bar" id="themeQuickBar" role="group" aria-label="배경 테마 및 눈 효과 선택">
+        <button class="theme-pill-btn active" data-theme-btn="night">🌙 겨울 밤</button>
+        <button class="theme-pill-btn" data-theme-btn="day">☀️ 포근한 낮</button>
+        <button class="theme-pill-btn" data-theme-btn="sunset">🌅 노을 저녁</button>
+        <button class="theme-pill-btn" data-theme-btn="room">🏠 아늑한 거실</button>
+        <span class="quick-bar-divider" aria-hidden="true"></span>
+        <button class="theme-pill-btn snow-toggle-btn active" id="btnQuickSnow" aria-pressed="true">❄️ 눈 ON</button>
+      </div>
+
+      <div class="toast" id="toastMsg">트리의 잎 부분을 클릭해 장식을 달아주세요!</div>
+
+      <!-- 테마별 배경 일러스트 SVG -->
+      <svg class="stage-scene-svg" viewBox="0 0 560 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <!-- 1) 겨울 밤 씬: 초승달과 별 -->
+        <g class="scene-group scene-night">
+          <path d="M446 78 C432 82 424 96 428 110 C432 124 446 132 460 128 C450 138 434 140 420 132 C405 123 401 103 410 88 C418 75 433 71 446 78 Z" fill="#ffe79e"/>
+          <circle cx="95" cy="92" r="3" fill="#fff5cc" opacity="0.9"/>
+          <circle cx="145" cy="68" r="2" fill="#fff5cc" opacity="0.75"/>
+          <circle cx="72" cy="148" r="2.2" fill="#fff5cc" opacity="0.8"/>
+          <circle cx="215" cy="86" r="1.8" fill="#fff5cc" opacity="0.7"/>
+          <circle cx="348" cy="76" r="2.5" fill="#fff5cc" opacity="0.85"/>
+          <circle cx="486" cy="142" r="2.2" fill="#fff5cc" opacity="0.75"/>
+          <circle cx="385" cy="130" r="1.8" fill="#fff5cc" opacity="0.7"/>
+        </g>
+
+        <!-- 2) 포근한 낮 씬: 귀여운 해 & 몽글몽글 구름 -->
+        <g class="scene-group scene-day">
+          <g class="sun-glow" transform="translate(446, 102)">
+            <circle cx="0" cy="0" r="46" fill="#fff3b0" opacity="0.45"/>
+            <circle cx="0" cy="0" r="30" fill="#ffe169"/>
+            <circle cx="-8" cy="-4" r="3.5" fill="#fff8d6" opacity="0.8"/>
+          </g>
+          <!-- 왼쪽 구름 -->
+          <g class="cloud-slow" opacity="0.92">
+            <circle cx="92" cy="118" r="22" fill="#ffffff"/>
+            <circle cx="116" cy="110" r="28" fill="#ffffff"/>
+            <circle cx="144" cy="118" r="20" fill="#ffffff"/>
+            <rect x="90" y="116" width="56" height="22" rx="11" fill="#ffffff"/>
+          </g>
+          <!-- 오른쪽 작은 구름 -->
+          <g class="cloud-slow-rev" opacity="0.85">
+            <circle cx="352" cy="156" r="16" fill="#ffffff"/>
+            <circle cx="372" cy="148" r="21" fill="#ffffff"/>
+            <circle cx="394" cy="156" r="15" fill="#ffffff"/>
+            <rect x="350" y="154" width="46" height="17" rx="8.5" fill="#ffffff"/>
+          </g>
+        </g>
+
+        <!-- 3) 노을 저녁 씬: 저무는 해 & 노을 구름 -->
+        <g class="scene-group scene-sunset">
+          <g class="sun-glow" transform="translate(280, 225)">
+            <circle cx="0" cy="0" r="78" fill="#ffd6a5" opacity="0.32"/>
+            <circle cx="0" cy="0" r="52" fill="#ffbe76" opacity="0.75"/>
+          </g>
+          <g class="cloud-slow" opacity="0.68">
+            <circle cx="110" cy="140" r="20" fill="#ffd6c2"/>
+            <circle cx="136" cy="132" r="26" fill="#ffd6c2"/>
+            <circle cx="162" cy="140" r="18" fill="#ffd6c2"/>
+          </g>
+          <g class="cloud-slow-rev" opacity="0.62">
+            <circle cx="408" cy="126" r="18" fill="#ffc9b9"/>
+            <circle cx="432" cy="118" r="24" fill="#ffc9b9"/>
+            <circle cx="456" cy="126" r="16" fill="#ffc9b9"/>
+          </g>
+        </g>
+
+        <!-- 4) 아늑한 거실 씬: 눈 내리는 아치형 창문 & 실내 무드 -->
+        <g class="scene-group scene-room">
+          <!-- 벽면 하단 몰딩 -->
+          <rect x="0" y="420" width="560" height="140" fill="#c79e72"/>
+          <rect x="0" y="414" width="560" height="10" fill="#e6cca8"/>
+          <!-- 왼쪽 아치형 창문 -->
+          <g transform="translate(46, 98)">
+            <path d="M0 190 V65 C0 29 29 0 65 0 C101 0 130 29 130 65 V190 Z" fill="#1e2d4d" stroke="#8a5e3b" stroke-width="8"/>
+            <line x1="65" y1="0" x2="65" y2="190" stroke="#8a5e3b" stroke-width="5"/>
+            <line x1="0" y1="100" x2="130" y2="100" stroke="#8a5e3b" stroke-width="5"/>
+            <circle class="bulb-glow" cx="34" cy="48" r="2" fill="#ffe79e" style="animation-delay: 0.2s;"/>
+            <circle class="bulb-glow" cx="92" cy="64" r="1.8" fill="#ffe79e" style="animation-delay: 0.9s;"/>
+            <circle class="bulb-glow" cx="48" cy="132" r="1.8" fill="#ffe79e" style="animation-delay: 1.4s;"/>
+            <rect x="-8" y="186" width="146" height="12" rx="4" fill="#734b2c"/>
+          </g>
+          <!-- 오른쪽 따뜻한 벽 액자 -->
+          <g transform="translate(418, 128)">
+            <rect x="0" y="0" width="84" height="104" rx="8" fill="#fff9ee" stroke="#8a5e3b" stroke-width="6"/>
+            <polygon points="42,22 22,74 62,74" fill="#3d8a64"/>
+            <circle cx="42" cy="20" r="5" fill="#f2b749"/>
+            <rect x="37" y="74" width="10" height="12" fill="#8a5e3b"/>
+          </g>
+        </g>
+
+        <!-- 공통 눈언덕 / 바닥 (거실 모드에서는 우드 바닥 톤으로 전환) -->
+        <path class="hill-back" d="M-20 458 Q150 408 310 448 T580 436 L580 580 L-20 580 Z"/>
+        <path class="hill-front" d="M-20 482 Q180 444 370 478 T580 468 L580 580 L-20 580 Z"/>
+      </svg>
+
+      <!-- 인터랙티브 크리스마스 트리 SVG -->
+      <div class="tree-svg-wrap">
+        <svg id="christmasTreeSvg" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="크리스마스 트리">
+          <defs>
+            <radialGradient id="rugGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#b54343" stop-opacity="0.92"/>
+              <stop offset="75%" stop-color="#872e2e" stop-opacity="0.88"/>
+              <stop offset="100%" stop-color="#611e1e" stop-opacity="0.85"/>
+            </radialGradient>
+            <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fff4b8" stop-opacity="0.95"/>
+              <stop offset="100%" stop-color="#f2b749" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="3.5" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- 따뜻한 원형 러그 -->
+          <ellipse cx="200" cy="434" rx="154" ry="30" fill="url(#rugGrad)" stroke="#f3d6a4" stroke-width="3" stroke-dasharray="8 6"/>
+          <ellipse cx="200" cy="434" rx="126" ry="22" fill="none" stroke="rgba(255,240,210,0.3)" stroke-width="2"/>
+
+          <!-- 나무 줄기 & 화분 -->
+          <rect x="180" y="366" width="40" height="58" rx="8" fill="#7c4f31"/>
+          <rect x="185" y="370" width="10" height="50" rx="4" fill="#915f3d" opacity="0.55"/>
+          <path d="M164 410 H236 L228 438 C227 442 223 444 218 444 H182 C177 444 173 442 172 438 Z" fill="#c74646" stroke="#8f2c2c" stroke-width="2"/>
+          <rect x="158" y="402" width="84" height="12" rx="6" fill="#e05c5c"/>
+
+          <!-- 트리 잎 본체 (4단 둥글둥글 일러스트, 최상단 꼭대기 정점: 200, 74) -->
+          <g id="treeBody">
+            <!-- 4단 (맨 아래) -->
+            <path class="tree-layer layer-dark" d="M200 248 L332 380 Q312 396 288 384 Q264 400 238 387 Q218 402 200 390 Q182 402 162 387 Q136 400 112 384 Q88 396 68 380 Z" fill="#236345"/>
+            <!-- 3단 -->
+            <path class="tree-layer layer-mid" d="M200 182 L308 306 Q290 320 268 310 Q246 324 224 312 Q200 326 176 312 Q154 324 132 310 Q110 320 92 306 Z" fill="#2c7a55"/>
+            <!-- 2단 -->
+            <path class="tree-layer layer-light" d="M200 124 L280 230 Q264 242 245 234 Q223 246 200 235 Q177 246 155 234 Q136 242 120 230 Z" fill="#358f65"/>
+            <!-- 1단 (맨 위 - 꼭대기 끝 좌표: 200, 74) -->
+            <path class="tree-layer layer-top" d="M200 74 L252 158 Q238 168 222 161 Q200 172 178 161 Q162 168 148 158 Z" fill="#41a375"/>
+
+            <!-- 부드러운 눈/하이라이트 포인트 -->
+            <path d="M185 107 Q195 114 204 107" stroke="rgba(255,255,255,0.28)" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <path d="M155 194 Q168 202 180 194" stroke="rgba(255,255,255,0.25)" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <path d="M222 264 Q236 272 250 264" stroke="rgba(255,255,255,0.22)" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <path d="M132 342 Q148 350 164 342" stroke="rgba(255,255,255,0.22)" stroke-width="3" stroke-linecap="round" fill="none"/>
+          </g>
+
+          <!-- 가랜드 / 리본 레이어 -->
+          <g id="garlandLayer"></g>
+
+          <!-- 꼬마전구 조명 레이어 -->
+          <g id="lightsLayer"></g>
+
+          <!-- 사용자가 직접 다는 오너먼트 레이어 -->
+          <g id="ornamentsLayer"></g>
+
+          <!-- 트리 꼭대기 토퍼 레이어 (2중 구조: 바깥쪽 앵커는 (200, 74) 고정) -->
+          <g id="topper-anchor" transform="translate(200, 74)"></g>
+
+          <!-- 트리 아래 선물상자 레이어 -->
+          <g id="giftsLayer"></g>
+        </svg>
+      </div>
+
+      <div class="stage-hint" id="stageHint">
+        💡 트리를 클릭/터치해 오너먼트를 달아보세요! (달린 장식을 누르면 삭제)
+      </div>
+    </section>
+
+    <!-- 우측/하단: 꾸미기 컨트롤 패널 -->
+    <aside class="control-panel">
+      <!-- 탭 메뉴 -->
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="style" role="tab" aria-selected="true">
+          <span class="tab-ico">🎨</span>
+          <span>배경·트리</span>
+        </button>
+        <button class="tab-btn" data-tab="topper" role="tab" aria-selected="false">
+          <span class="tab-ico">⭐</span>
+          <span>토퍼·리본</span>
+        </button>
+        <button class="tab-btn" data-tab="ornaments" role="tab" aria-selected="false">
+          <span class="tab-ico">🍪</span>
+          <span>오너먼트</span>
+        </button>
+        <button class="tab-btn" data-tab="gifts" role="tab" aria-selected="false">
+          <span class="tab-ico">🎁</span>
+          <span>선물상자</span>
+        </button>
+      </nav>
+
+      <!-- 탭 콘텐츠 -->
+      <div class="tab-content-wrap">
+        <!-- 1. 배경 테마, 트리 색상 & 조명 -->
+        <div class="tab-pane active" id="pane-style">
+          <div>
+            <div class="section-title">
+              <span>🌤️ 배경 분위기 (밤 · 낮 전환)</span>
+              <span class="section-sub">실시간 전환</span>
+            </div>
+            <div class="option-grid" id="bgThemeOptions"></div>
+            <div class="snow-control-bar">
+              <span>❄️ 배경과 무관하게 눈 내리기</span>
+              <button type="button" class="snow-switch-btn active" id="btnPanelSnow" aria-pressed="true">켜짐 (ON)</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="section-title">
+              <span>🌲 트리 색상</span>
+            </div>
+            <div class="option-grid" id="treeColorOptions"></div>
+          </div>
+
+          <div>
+            <div class="section-title">
+              <span>💡 조명 & 꼬마전구</span>
+            </div>
+            <div class="option-grid" id="lightOptions"></div>
+          </div>
+        </div>
+
+        <!-- 2. 토퍼 & 가랜드 -->
+        <div class="tab-pane" id="pane-topper">
+          <div>
+            <div class="section-title">
+              <span>✨ 꼭대기 장식 (토퍼)</span>
+            </div>
+            <div class="option-grid" id="topperOptions"></div>
+          </div>
+
+          <div>
+            <div class="section-title">
+              <span>🎀 트리 가랜드 & 리본</span>
+            </div>
+            <div class="option-grid" id="garlandOptions"></div>
+          </div>
+        </div>
+
+        <!-- 3. 오너먼트 직접 달기 -->
+        <div class="tab-pane" id="pane-ornaments">
+          <div>
+            <div class="section-title">
+              <span>🔔 오너먼트 선택 후 트리 클릭</span>
+              <span class="section-sub" id="ornamentCount">0개</span>
+            </div>
+            <div class="option-grid cols-3" id="ornamentOptions"></div>
+          </div>
+
+          <div class="quick-actions">
+            <button class="soft-btn" id="btnAutoDecorate">✨ 랜덤 꾸미기</button>
+            <button class="soft-btn" id="btnUndoOrnament">↩️ 실행 취소</button>
+            <button class="soft-btn" id="btnClearOrnaments">🧹 비우기</button>
+          </div>
+        </div>
+
+        <!-- 4. 선물상자 -->
+        <div class="tab-pane" id="pane-gifts">
+          <div>
+            <div class="section-title">
+              <span>🎁 트리 아래 선물상자 놓기</span>
+              <span class="section-sub">클릭해 추가/제거</span>
+            </div>
+            <div class="option-grid" id="giftOptions"></div>
+          </div>
+          <div class="quick-actions">
+            <button class="soft-btn" id="btnAllGifts">🎁 선물 가득 채우기</button>
+            <button class="soft-btn" id="btnClearGifts">비우기</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 하단 고정 버튼: 초기화 & 완성 -->
+      <div class="panel-footer">
+        <button class="btn-reset" id="btnReset">🔄 초기화</button>
+        <button class="btn-complete" id="btnComplete">🎄 트리 완성하기</button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- 완성 축하 배너 -->
+  <div class="celebration-banner" id="celebrationBanner" role="dialog" aria-live="polite">
+    <h2>✨ 메리 크리스마스! ✨</h2>
+    <p>나만의 따뜻하고 포근한 크리스마스 트리가 완성되었어요!<br/>반짝이는 불빛과 함께 행복한 겨울 보내세요 🎄</p>
+    <button class="btn-close-celebration" id="btnCloseCelebration">다시 꾸미기</button>
+  </div>
+
+  <script>
+    /* ============================================================
+       1. 데이터 정의 (배경 테마, 트리 색상, 조명, 토퍼, 가랜드, 오너먼트, 선물)
+    ============================================================ */
+    const BG_THEMES = [
+      { id: 'night',  name: '겨울 밤',     icon: '🌙', swatch: 'linear-gradient(135deg,#131c36,#2d3f6e)' },
+      { id: 'day',    name: '포근한 낮',   icon: '☀️', swatch: 'linear-gradient(135deg,#6ec1f5,#d4f0ff)' },
+      { id: 'sunset', name: '노을 저녁',   icon: '🌅', swatch: 'linear-gradient(135deg,#5e3f73,#f29f79)' },
+      { id: 'room',   name: '아늑한 거실', icon: '🏠', swatch: 'linear-gradient(135deg,#f3e3cc,#c49a6c)' }
+    ];
+
+    const TREE_COLORS = [
+      { id: 'classic', name: '클래식 그린',   swatch: '#2c7a55', shades: ['#205c3f', '#2c7a55', '#369166', '#43a878'] },
+      { id: 'mint',    name: '민트 스노우',   swatch: '#67b7a4', shades: ['#4b9484', '#60ab9a', '#77c2b1', '#92d6c6'] },
+      { id: 'pink',    name: '로지 핑크',     swatch: '#e898a8', shades: ['#c76e82', '#d98295', '#e898a8', '#f5b0be'] },
+      { id: 'white',   name: '화이트 윈터',   swatch: '#eef3f8', shades: ['#c7d4e2', '#d9e3ee', '#eaf0f7', '#f7faff'] },
+      { id: 'navy',    name: '미드나잇 블루', swatch: '#3d5a80', shades: ['#293f5c', '#365278', '#456794', '#587dad'] }
+    ];
+
+    const LIGHT_MODES = [
+      { id: 'warm',    name: '웜 골드',         swatch: '#ffe8a3', colors: ['#fff4cc', '#ffe082', '#ffd56b'] },
+      { id: 'multi',   name: '멀티 컬러',       swatch: 'linear-gradient(135deg,#ff6b6b,#ffd93d,#6bcb77,#4d96ff)', colors: ['#ff6b6b', '#ffd93d', '#6bcb77', '#4d96ff', '#ff8fab'] },
+      { id: 'rose',    name: '캔디 핑크',       swatch: '#ff9ebb', colors: ['#ffc2d4', '#ff8fab', '#ffe5ec'] },
+      { id: 'ice',     name: '아이스 블루',     swatch: '#93c5fd', colors: ['#e0f2fe', '#93c5fd', '#60a5fa'] },
+      { id: 'emerald', name: '에메랄드 글로우', swatch: '#52d6a0', colors: ['#a7f3d0', '#52d6a0', '#34d399'] },
+      { id: 'off',     name: '조명 끄기',       swatch: '#9ca3af', colors: [] }
+    ];
+
+    const TOPPERS = [
+      { id: 'star',      name: '황금 별',   icon: '⭐' },
+      { id: 'ribbon',    name: '빨간 리본', icon: '🎀' },
+      { id: 'snowflake', name: '눈꽃 결정', icon: '❄️' },
+      { id: 'none',      name: '장식 없음', icon: '➖' }
+    ];
+
+    const GARLANDS = [
+      { id: 'goldBeads', name: '황금 구슬', icon: '🟡' },
+      { id: 'redRibbon', name: '빨간 리본', icon: '〰️' },
+      { id: 'pearl',     name: '하얀 진주', icon: '⚪' },
+      { id: 'none',      name: '두르지 않음', icon: '➖' }
+    ];
+
+    const ORNAMENTS = [
+      { id: 'baubleRed',   name: '레드 볼' },
+      { id: 'baubleGold',  name: '골드 볼' },
+      { id: 'candyCane',   name: '캔디 케인' },
+      { id: 'gingerbread', name: '진저브레드' },
+      { id: 'snowman',     name: '눈사람' },
+      { id: 'miniRibbon',  name: '미니 리본' },
+      { id: 'bell',        name: '황금 종' },
+      { id: 'snowflake',   name: '눈꽃 결정' }
+    ];
+
+    const GIFTS = [
+      { id: 'red',    name: '빨강 선물', x: 108, y: 406, w: 46, h: 38, box: '#d94b4b', lid: '#eb6363', rib: '#f7d154' },
+      { id: 'green',  name: '초록 선물', x: 256, y: 404, w: 48, h: 40, box: '#2f855a', lid: '#3da16f', rib: '#ff6b6b' },
+      { id: 'yellow', name: '노랑 선물', x: 152, y: 416, w: 38, h: 32, box: '#f2b749', lid: '#ffd06b', rib: '#d94b4b' },
+      { id: 'pink',   name: '분홍 선물', x: 214, y: 415, w: 40, h: 33, box: '#eb8ca5', lid: '#f7a6bc', rib: '#fffaf0' },
+      { id: 'blue',   name: '하늘 선물', x: 298, y: 416, w: 36, h: 30, box: '#5c9ead', lid: '#76b9c9', rib: '#ffe380' }
+    ];
+
+    // 꼬마전구 좌표 (트리를 감싸는 곡선 위)
+    const BULB_COORDS = [
+      { x: 184, y: 134 }, { x: 204, y: 140 }, { x: 222, y: 132 },
+      { x: 150, y: 202 }, { x: 174, y: 214 }, { x: 200, y: 218 }, { x: 228, y: 210 }, { x: 252, y: 200 },
+      { x: 122, y: 278 }, { x: 152, y: 292 }, { x: 186, y: 298 }, { x: 222, y: 294 }, { x: 254, y: 284 }, { x: 280, y: 272 },
+      { x: 96,  y: 356 }, { x: 132, y: 370 }, { x: 170, y: 376 }, { x: 210, y: 377 }, { x: 248, y: 370 }, { x: 284, y: 360 }, { x: 310, y: 348 }
+    ];
+
+    /* ============================================================
+       2. 앱 상태 (State)
+    ============================================================ */
+    const state = {
+      bgTheme: 'night',
+      snowEnabled: true,
+      treeColor: 'classic',
+      lightMode: 'warm',
+      topper: 'star',
+      garland: 'goldBeads',
+      selectedOrnament: 'baubleRed',
+      ornaments: [],
+      gifts: new Set(['red', 'green']),
+      isCelebrating: false
+    };
+
+    /* ============================================================
+       3. DOM 요소 참조
+    ============================================================ */
+    const svgEl = document.getElementById('christmasTreeSvg');
+    const garlandLayer = document.getElementById('garlandLayer');
+    const lightsLayer = document.getElementById('lightsLayer');
+    const ornamentsLayer = document.getElementById('ornamentsLayer');
+    const topperAnchor = document.getElementById('topper-anchor');
+    const giftsLayer = document.getElementById('giftsLayer');
+    const treeStage = document.getElementById('treeStage');
+    const celebrationBanner = document.getElementById('celebrationBanner');
+    const toastMsg = document.getElementById('toastMsg');
+    const ornamentCountEl = document.getElementById('ornamentCount');
+
+    /* ============================================================
+       4. 귀여운 인라인 SVG 오너먼트 생성기
+    ============================================================ */
+    function getOrnamentSvgMarkup(type) {
+      switch (type) {
+        case 'baubleRed':
+          return `
+            <rect x="-3" y="-14" width="6" height="4" rx="1.5" fill="#f2b749"/>
+            <circle cx="0" cy="0" r="11" fill="#e04848" stroke="#a62b2b" stroke-width="1.2"/>
+            <circle cx="-3.5" cy="-3.5" r="3" fill="#ff9494" opacity="0.75"/>
+          `;
+        case 'baubleGold':
+          return `
+            <rect x="-3" y="-14" width="6" height="4" rx="1.5" fill="#d94b4b"/>
+            <circle cx="0" cy="0" r="11" fill="#f5c04f" stroke="#c48e24" stroke-width="1.2"/>
+            <circle cx="-3.5" cy="-3.5" r="3" fill="#fff2b2" opacity="0.85"/>
+          `;
+        case 'gingerbread':
+          return `
+            <circle cx="0" cy="-7" r="6" fill="#c67b43" stroke="#8a4f23" stroke-width="1"/>
+            <rect x="-5" y="-1" width="10" height="10" rx="4" fill="#c67b43" stroke="#8a4f23" stroke-width="1"/>
+            <line x1="-9" y1="2" x2="9" y2="2" stroke="#c67b43" stroke-width="4" stroke-linecap="round"/>
+            <line x1="-3.5" y1="8" x2="-5" y2="14" stroke="#c67b43" stroke-width="4" stroke-linecap="round"/>
+            <line x1="3.5" y1="8" x2="5" y2="14" stroke="#c67b43" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="-2" cy="-8" r="1" fill="#fff"/>
+            <circle cx="2" cy="-8" r="1" fill="#fff"/>
+            <path d="M-2 -5 Q0 -3.5 2 -5" stroke="#fff" stroke-width="1" fill="none" stroke-linecap="round"/>
+            <circle cx="0" cy="2.5" r="1.2" fill="#e04848"/>
+            <circle cx="0" cy="6" r="1.2" fill="#3da16f"/>
+          `;
+        case 'candyCane':
+          return `
+            <path d="M4 12 V-4 C4 -10 -4 -10 -4 -4" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M4 12 V-4 C4 -10 -4 -10 -4 -4" fill="none" stroke="#e04848" stroke-width="5.5" stroke-dasharray="4 4" stroke-linecap="round"/>
+          `;
+        case 'bell':
+          return `
+            <path d="M0 -11 C-6 -11 -9 -5 -10 5 H10 C9 -5 6 -11 0 -11 Z" fill="#f5c04f" stroke="#b8811d" stroke-width="1.2"/>
+            <circle cx="0" cy="7" r="3" fill="#d99626"/>
+            <circle cx="0" cy="-11" r="2.2" fill="#e04848"/>
+          `;
+        case 'miniRibbon':
+          return `
+            <path d="M-2 2 L-8 12 L-3 10 L0 4 Z" fill="#c73838"/>
+            <path d="M2 2 L8 12 L3 10 L0 4 Z" fill="#c73838"/>
+            <ellipse cx="-7" cy="-1" rx="7" ry="4.5" transform="rotate(-18 -7 -1)" fill="#e84a4a" stroke="#a62828" stroke-width="1.1"/>
+            <ellipse cx="7" cy="-1" rx="7" ry="4.5" transform="rotate(18 7 -1)" fill="#e84a4a" stroke="#a62828" stroke-width="1.1"/>
+            <circle cx="0" cy="0" r="3.5" fill="#ff6b6b" stroke="#a62828" stroke-width="1.1"/>
+          `;
+        case 'snowman':
+          return `
+            <circle cx="0" cy="5" r="7.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+            <circle cx="0" cy="-5" r="5.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+            <rect x="-5" y="-12" width="10" height="3" rx="1" fill="#d94b4b"/>
+            <circle cx="-1.8" cy="-6" r="0.9" fill="#334155"/>
+            <circle cx="1.8" cy="-6" r="0.9" fill="#334155"/>
+            <polygon points="0,-4.5 4,-3.8 0,-3" fill="#f97316"/>
+            <rect x="-5" y="-1" width="10" height="2.4" rx="1" fill="#e04848"/>
+          `;
+        case 'snowflake':
+          return `
+            <g stroke="#e0f2fe" stroke-width="2.4" stroke-linecap="round">
+              <line x1="0" y1="-11" x2="0" y2="11"/>
+              <line x1="-11" y1="0" x2="11" y2="0"/>
+              <line x1="-8" y1="-8" x2="8" y2="8"/>
+              <line x1="8" y1="-8" x2="-8" y2="8"/>
+            </g>
+            <circle cx="0" cy="0" r="3" fill="#ffffff" stroke="#7dd3fc" stroke-width="1.2"/>
+          `;
+        default:
+          return '';
+      }
+    }
+
+    /* ============================================================
+       5. 배경 & 트리 렌더링 함수들
+    ============================================================ */
+    function setBackgroundTheme(themeId) {
+      state.bgTheme = themeId;
+      document.body.setAttribute('data-theme', themeId);
+      updateControlStates();
+    }
+
+    function toggleSnow() {
+      state.snowEnabled = !state.snowEnabled;
+      if (!state.snowEnabled) {
+        snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      }
+      updateControlStates();
+      showToast(state.snowEnabled ? '풍성한 눈이 내리기 시작해요 ❄️' : '눈 내림을 껐어요');
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      toastMsg.textContent = message;
+      toastMsg.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastMsg.classList.remove('show');
+      }, 2200);
+    }
+
+    function renderTreeColors() {
+      const palette = TREE_COLORS.find(c => c.id === state.treeColor) || TREE_COLORS[0];
+      const darkLayer = document.querySelector('.tree-layer.layer-dark');
+      const midLayer = document.querySelector('.tree-layer.layer-mid');
+      const lightLayer = document.querySelector('.tree-layer.layer-light');
+      const topLayer = document.querySelector('.tree-layer.layer-top');
+
+      if (darkLayer) darkLayer.setAttribute('fill', palette.shades[0]);
+      if (midLayer) midLayer.setAttribute('fill', palette.shades[1]);
+      if (lightLayer) lightLayer.setAttribute('fill', palette.shades[2]);
+      if (topLayer) topLayer.setAttribute('fill', palette.shades[3]);
+    }
+
+    function getQuadraticPoint(t, p0, p1, p2) {
+      const inv = 1 - t;
+      return {
+        x: inv * inv * p0.x + 2 * inv * t * p1.x + t * t * p2.x,
+        y: inv * inv * p0.y + 2 * inv * t * p1.y + t * t * p2.y
+      };
+    }
+
+    function renderGarland() {
+      if (state.garland === 'none') {
+        garlandLayer.innerHTML = '';
+        return;
+      }
+
+      const swags = [
+        { p0: { x: 162, y: 146 }, p1: { x: 200, y: 168 }, p2: { x: 238, y: 146 }, count: 9 },
+        { p0: { x: 134, y: 216 }, p1: { x: 200, y: 246 }, p2: { x: 266, y: 216 }, count: 13 },
+        { p0: { x: 108, y: 292 }, p1: { x: 200, y: 330 }, p2: { x: 292, y: 292 }, count: 17 },
+        { p0: { x: 84,  y: 366 }, p1: { x: 200, y: 408 }, p2: { x: 316, y: 366 }, count: 21 }
+      ];
+
+      if (state.garland === 'redRibbon') {
+        garlandLayer.innerHTML = swags.map(s => `
+          <path d="M${s.p0.x} ${s.p0.y} Q${s.p1.x} ${s.p1.y} ${s.p2.x} ${s.p2.y}"
+                fill="none" stroke="#d94b4b" stroke-width="7.5" stroke-linecap="round"/>
+          <path d="M${s.p0.x} ${s.p0.y} Q${s.p1.x} ${s.p1.y} ${s.p2.x} ${s.p2.y}"
+                fill="none" stroke="#ffe082" stroke-width="1.6" stroke-dasharray="6 6" stroke-linecap="round"/>
+        `).join('');
+        return;
+      }
+
+      const isGold = state.garland === 'goldBeads';
+      const fill = isGold ? '#f5c04f' : '#fffdf9';
+      const stroke = isGold ? '#b8811d' : '#cbd5e1';
+      let beadsHtml = '';
+
+      swags.forEach(s => {
+        for (let i = 0; i <= s.count; i++) {
+          const pt = getQuadraticPoint(i / s.count, s.p0, s.p1, s.p2);
+          beadsHtml += `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="4.2" fill="${fill}" stroke="${stroke}" stroke-width="1"/>`;
+        }
+      });
+
+      garlandLayer.innerHTML = beadsHtml;
+    }
+
+    function renderLights() {
+      const mode = LIGHT_MODES.find(m => m.id === state.lightMode) || LIGHT_MODES[0];
+      if (!mode.colors.length) {
+        lightsLayer.innerHTML = '';
+        return;
+      }
+
+      const wirePath = BULB_COORDS.map((pt, idx) => `${idx === 0 ? 'M' : 'L'}${pt.x} ${pt.y}`).join(' ');
+      const bulbsHtml = BULB_COORDS.map((pt, idx) => {
+        const color = mode.colors[idx % mode.colors.length];
+        const delay = ((idx * 0.19) % 1.8).toFixed(2);
+        return `
+          <g class="bulb-glow" style="animation-delay: ${delay}s;">
+            <circle cx="${pt.x}" cy="${pt.y}" r="9" fill="${color}" opacity="0.32"/>
+            <circle cx="${pt.x}" cy="${pt.y}" r="4.4" fill="${color}" stroke="#ffffff" stroke-width="1"/>
+          </g>
+        `;
+      }).join('');
+
+      lightsLayer.innerHTML = `
+        <path d="${wirePath}" fill="none" stroke="rgba(30, 41, 59, 0.35)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        ${bulbsHtml}
+      `;
+    }
+
+    function renderTopper() {
+      if (state.topper === 'none') {
+        topperAnchor.innerHTML = '';
+        return;
+      }
+
+      if (state.topper === 'star') {
+        topperAnchor.innerHTML = `
+          <g class="topper-visual">
+            <circle cx="0" cy="-4" r="30" fill="url(#starGlow)"/>
+            <polygon points="0,-26 7,-11 23,-9 11,2 14,18 0,10 -14,18 -11,2 -23,-9 -7,-11"
+                     fill="#ffd24c" stroke="#c98a18" stroke-width="1.8" stroke-linejoin="round"/>
+            <polygon points="0,-20 4,-10 15,-8 7,-1 9,10 0,4"
+                     fill="#fff1a8" opacity="0.7"/>
+          </g>
+        `;
+      } else if (state.topper === 'ribbon') {
+        topperAnchor.innerHTML = `
+          <g class="topper-visual">
+            <path d="M-4 4 L-18 28 L-9 24 L-1 8 Z" fill="#c73838" stroke="#962323" stroke-width="1.2"/>
+            <path d="M4 4 L18 28 L9 24 L1 8 Z" fill="#c73838" stroke="#962323" stroke-width="1.2"/>
+            <ellipse cx="-14" cy="-2" rx="14" ry="9" transform="rotate(-18 -14 -2)" fill="#e84a4a" stroke="#962323" stroke-width="1.5"/>
+            <ellipse cx="14" cy="-2" rx="14" ry="9" transform="rotate(18 14 -2)" fill="#e84a4a" stroke="#962323" stroke-width="1.5"/>
+            <circle cx="0" cy="0" r="6.5" fill="#ffd24c" stroke="#b87e14" stroke-width="1.4"/>
+          </g>
+        `;
+      } else if (state.topper === 'snowflake') {
+        topperAnchor.innerHTML = `
+          <g class="topper-visual" filter="url(#softGlow)">
+            <circle cx="0" cy="-4" r="24" fill="rgba(186, 230, 253, 0.35)"/>
+            <g stroke="#ffffff" stroke-width="3.2" stroke-linecap="round">
+              <line x1="0" y1="-24" x2="0" y2="16"/>
+              <line x1="-20" y1="-4" x2="20" y2="-4"/>
+              <line x1="-14" y1="-18" x2="14" y2="10"/>
+              <line x1="14" y1="-18" x2="-14" y2="10"/>
+            </g>
+            <circle cx="0" cy="-4" r="5" fill="#bae6fd" stroke="#ffffff" stroke-width="1.8"/>
+          </g>
+        `;
+      }
+    }
+
+    function renderOrnaments() {
+      ornamentsLayer.innerHTML = state.ornaments.map(item => `
+        <g class="ornament-anchor" transform="translate(${item.x}, ${item.y})" data-ornament-id="${item.id}">
+          <g class="ornament-inner">
+            ${getOrnamentSvgMarkup(item.type)}
+          </g>
+        </g>
+      `).join('');
+
+      ornamentCountEl.textContent = `${state.ornaments.length}개`;
+    }
+
+    function renderGifts() {
+      giftsLayer.innerHTML = GIFTS.filter(g => state.gifts.has(g.id)).map(g => {
+        const left = g.x - g.w / 2;
+        const top = g.y - g.h / 2;
+        const midX = g.w / 2;
+        const midY = g.h / 2;
+        return `
+          <g class="gift-anchor" transform="translate(${left}, ${top})" data-gift-id="${g.id}">
+            <g class="gift-inner">
+              <rect x="2" y="8" width="${g.w - 4}" height="${g.h - 8}" rx="4" fill="${g.box}" stroke="rgba(0,0,0,0.2)" stroke-width="1.2"/>
+              <rect x="${midX - 3.5}" y="8" width="7" height="${g.h - 8}" fill="${g.rib}"/>
+              <rect x="2" y="${midY + 1}" width="${g.w - 4}" height="6" fill="${g.rib}"/>
+              <rect x="0" y="3" width="${g.w}" height="8" rx="3" fill="${g.lid}" stroke="rgba(0,0,0,0.18)" stroke-width="1.1"/>
+              <rect x="${midX - 3.5}" y="3" width="7" height="8" fill="${g.rib}"/>
+              <ellipse cx="${midX - 6}" cy="1.5" rx="6" ry="3.5" fill="${g.rib}"/>
+              <ellipse cx="${midX + 6}" cy="1.5" rx="6" ry="3.5" fill="${g.rib}"/>
+            </g>
+          </g>
+        `;
+      }).join('');
+    }
+
+    /* ============================================================
+       6. 트리 인터랙션 (오너먼트 부착/제거 & 좌표 판별)
+    ============================================================ */
+    function isPointInsideTree(x, y) {
+      const tiers = [
+        { top: 76,  bottom: 164, maxHalfW: 50 },
+        { top: 128, bottom: 238, maxHalfW: 78 },
+        { top: 186, bottom: 314, maxHalfW: 105 },
+        { top: 252, bottom: 388, maxHalfW: 128 }
+      ];
+
+      return tiers.some(t => {
+        if (y < t.top || y > t.bottom) return false;
+        const ratio = (y - t.top) / (t.bottom - t.top);
+        const allowedHalfW = ratio * t.maxHalfW * 0.94;
+        return Math.abs(x - 200) <= allowedHalfW;
+      });
+    }
+
+    function getSvgCoords(evt) {
+      const pt = svgEl.createSVGPoint();
+      pt.x = evt.clientX;
+      pt.y = evt.clientY;
+      const ctm = svgEl.getScreenCTM();
+      if (!ctm) return { x: 0, y: 0 };
+      return pt.matrixTransform(ctm.inverse());
+    }
+
+    function handleTreeClick(evt) {
+      const ornamentEl = evt.target.closest('.ornament-anchor');
+      if (ornamentEl) {
+        const id = Number(ornamentEl.getAttribute('data-ornament-id'));
+        state.ornaments = state.ornaments.filter(o => o.id !== id);
+        renderOrnaments();
+        showToast('달린 오너먼트를 떼어냈어요');
+        return;
+      }
+
+      const giftEl = evt.target.closest('.gift-anchor');
+      if (giftEl) {
+        const giftId = giftEl.getAttribute('data-gift-id');
+        state.gifts.delete(giftId);
+        renderGifts();
+        updateControlStates();
+        showToast('선물상자를 치웠어요');
+        return;
+      }
+
+      const coords = getSvgCoords(evt);
+      if (!isPointInsideTree(coords.x, coords.y)) {
+        showToast('트리의 초록 잎 부분을 클릭해 장식을 달아주세요! 🎄');
+        return;
+      }
+
+      state.ornaments.push({
+        id: Date.now() + Math.random(),
+        type: state.selectedOrnament,
+        x: Math.round(coords.x),
+        y: Math.round(coords.y)
+      });
+      renderOrnaments();
+    }
+
+    function autoDecorateTree() {
+      const presetSpots = [
+        { x: 192, y: 122 }, { x: 214, y: 142 },
+        { x: 170, y: 178 }, { x: 204, y: 188 }, { x: 235, y: 180 },
+        { x: 145, y: 244 }, { x: 182, y: 256 }, { x: 222, y: 252 }, { x: 256, y: 240 },
+        { x: 118, y: 318 }, { x: 158, y: 332 }, { x: 200, y: 326 }, { x: 242, y: 334 }, { x: 282, y: 316 }
+      ];
+
+      state.ornaments = presetSpots.map((spot, i) => ({
+        id: Date.now() + i + Math.random(),
+        type: ORNAMENTS[i % ORNAMENTS.length].id,
+        x: spot.x,
+        y: spot.y
+      }));
+      renderOrnaments();
+      showToast('예쁜 오너먼트로 트리를 풍성하게 꾸몄어요 ✨');
+    }
+
+    /* ============================================================
+       7. 컨트롤 패널 UI 생성 및 상태 동기화
+    ============================================================ */
+    function updateControlStates() {
+      document.querySelectorAll('[data-theme-btn]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.themeBtn === state.bgTheme);
+      });
+
+      const btnQuickSnow = document.getElementById('btnQuickSnow');
+      const btnPanelSnow = document.getElementById('btnPanelSnow');
+      if (btnQuickSnow) {
+        btnQuickSnow.classList.toggle('active', state.snowEnabled);
+        btnQuickSnow.setAttribute('aria-pressed', String(state.snowEnabled));
+        btnQuickSnow.textContent = state.snowEnabled ? '❄️ 눈 ON' : '❄️ 눈 OFF';
+      }
+      if (btnPanelSnow) {
+        btnPanelSnow.classList.toggle('active', state.snowEnabled);
+        btnPanelSnow.setAttribute('aria-pressed', String(state.snowEnabled));
+        btnPanelSnow.textContent = state.snowEnabled ? '켜짐 (ON)' : '꺼짐 (OFF)';
+      }
+
+      document.querySelectorAll('[data-bg-theme]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.bgTheme === state.bgTheme);
+      });
+      document.querySelectorAll('[data-tree-color]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.treeColor === state.treeColor);
+      });
+      document.querySelectorAll('[data-light-mode]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lightMode === state.lightMode);
+      });
+      document.querySelectorAll('[data-topper]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.topper === state.topper);
+      });
+      document.querySelectorAll('[data-garland]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.garland === state.garland);
+      });
+      document.querySelectorAll('[data-ornament-type]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.ornamentType === state.selectedOrnament);
+      });
+      document.querySelectorAll('[data-gift-choice]').forEach(btn => {
+        btn.classList.toggle('active', state.gifts.has(btn.dataset.giftChoice));
+      });
+    }
+
+    function buildControls() {
+      // 배경 테마 버튼
+      const bgThemeOptions = document.getElementById('bgThemeOptions');
+      bgThemeOptions.innerHTML = BG_THEMES.map(t => `
+        <button type="button" class="choice-btn" data-bg-theme="${t.id}">
+          <span class="color-dot" style="background: ${t.swatch};"></span>
+          <span>${t.icon} ${t.name}</span>
+        </button>
+      `).join('');
+      bgThemeOptions.addEventListener('click', e => {
+        const btn = e.target.closest('[data-bg-theme]');
+        if (!btn) return;
+        setBackgroundTheme(btn.dataset.bgTheme);
+      });
+
+      // 트리 색상 버튼
+      const treeColorOptions = document.getElementById('treeColorOptions');
+      treeColorOptions.innerHTML = TREE_COLORS.map(c => `
+        <button type="button" class="choice-btn" data-tree-color="${c.id}">
+          <span class="color-dot" style="background: ${c.swatch};"></span>
+          <span>${c.name}</span>
+        </button>
+      `).join('');
+      treeColorOptions.addEventListener('click', e => {
+        const btn = e.target.closest('[data-tree-color]');
+        if (!btn) return;
+        state.treeColor = btn.dataset.treeColor;
+        renderTreeColors();
+        updateControlStates();
+      });
+
+      // 조명 모드 버튼
+      const lightOptions = document.getElementById('lightOptions');
+      lightOptions.innerHTML = LIGHT_MODES.map(m => `
+        <button type="button" class="choice-btn" data-light-mode="${m.id}">
+          <span class="color-dot" style="background: ${m.swatch};"></span>
+          <span>${m.name}</span>
+        </button>
+      `).join('');
+      lightOptions.addEventListener('click', e => {
+        const btn = e.target.closest('[data-light-mode]');
+        if (!btn) return;
+        state.lightMode = btn.dataset.lightMode;
+        renderLights();
+        updateControlStates();
+      });
+
+      // 토퍼 버튼
+      const topperOptions = document.getElementById('topperOptions');
+      topperOptions.innerHTML = TOPPERS.map(t => `
+        <button type="button" class="choice-btn" data-topper="${t.id}">
+          <span>${t.icon}</span>
+          <span>${t.name}</span>
+        </button>
+      `).join('');
+      topperOptions.addEventListener('click', e => {
+        const btn = e.target.closest('[data-topper]');
+        if (!btn) return;
+        state.topper = btn.dataset.topper;
+        renderTopper();
+        updateControlStates();
+      });
+
+      // 가랜드 버튼
+      const garlandOptions = document.getElementById('garlandOptions');
+      garlandOptions.innerHTML = GARLANDS.map(g => `
+        <button type="button" class="choice-btn" data-garland="${g.id}">
+          <span>${g.icon}</span>
+          <span>${g.name}</span>
+        </button>
+      `).join('');
+      garlandOptions.addEventListener('click', e => {
+        const btn = e.target.closest('[data-garland]');
+        if (!btn) return;
+        state.garland = btn.dataset.garland;
+        renderGarland();
+        updateControlStates();
+      });
+
+      // 오너먼트 선택 버튼
+      const ornamentOptions = document.getElementById('ornamentOptions');
+      ornamentOptions.innerHTML = ORNAMENTS.map(o => `
+        <button type="button" class="choice-btn ornament-btn" data-ornament-type="${o.id}">
+          <div class="ornament-preview">
+            <svg width="32" height="32" viewBox="-16 -16 32 32">${getOrnamentSvgMarkup(o.id)}</svg>
+          </div>
+          <span>${o.name}</span>
+        </button>
+      `).join('');
+      ornamentOptions.addEventListener('click', e => {
+        const btn = e.target.closest('[data-ornament-type]');
+        if (!btn) return;
+        state.selectedOrnament = btn.dataset.ornamentType;
+        updateControlStates();
+      });
+
+      // 선물상자 버튼
+      const giftOptions = document.getElementById('giftOptions');
+      giftOptions.innerHTML = GIFTS.map(g => `
+        <button type="button" class="choice-btn" data-gift-choice="${g.id}">
+          <span class="color-dot" style="background: ${g.box};"></span>
+          <span>${g.name}</span>
+        </button>
+      `).join('');
+      giftOptions.addEventListener('click', e => {
+        const btn = e.target.closest('[data-gift-choice]');
+        if (!btn) return;
+        const id = btn.dataset.giftChoice;
+        if (state.gifts.has(id)) {
+          state.gifts.delete(id);
+        } else {
+          state.gifts.add(id);
+        }
+        renderGifts();
+        updateControlStates();
+      });
+
+      // 탭 전환
+      document.querySelectorAll('.tab-btn').forEach(tabBtn => {
+        tabBtn.addEventListener('click', () => {
+          const target = tabBtn.dataset.tab;
+          document.querySelectorAll('.tab-btn').forEach(b => {
+            const active = b.dataset.tab === target;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+          document.querySelectorAll('.tab-pane').forEach(pane => {
+            pane.classList.toggle('active', pane.id === `pane-${target}`);
+          });
+        });
+      });
+
+      // 상단 빠른 배경 전환 바 & 눈 토글
+      document.getElementById('themeQuickBar').addEventListener('click', e => {
+        const themeBtn = e.target.closest('[data-theme-btn]');
+        if (themeBtn) {
+          setBackgroundTheme(themeBtn.dataset.themeBtn);
+        }
+      });
+      document.getElementById('btnQuickSnow').addEventListener('click', toggleSnow);
+      document.getElementById('btnPanelSnow').addEventListener('click', toggleSnow);
+
+      // 오너먼트 빠른 버튼
+      document.getElementById('btnAutoDecorate').addEventListener('click', autoDecorateTree);
+      document.getElementById('btnUndoOrnament').addEventListener('click', () => {
+        if (!state.ornaments.length) {
+          showToast('취소할 오너먼트가 없어요');
+          return;
+        }
+        state.ornaments.pop();
+        renderOrnaments();
+        showToast('마지막 오너먼트를 취소했어요 ↩️');
+      });
+      document.getElementById('btnClearOrnaments').addEventListener('click', () => {
+        state.ornaments = [];
+        renderOrnaments();
+        showToast('오너먼트를 모두 비웠어요');
+      });
+
+      // 선물상자 빠른 버튼
+      document.getElementById('btnAllGifts').addEventListener('click', () => {
+        GIFTS.forEach(g => state.gifts.add(g.id));
+        renderGifts();
+        updateControlStates();
+        showToast('트리 아래 선물을 가득 채웠어요 🎁');
+      });
+      document.getElementById('btnClearGifts').addEventListener('click', () => {
+        state.gifts.clear();
+        renderGifts();
+        updateControlStates();
+      });
+
+      // 초기화 & 완성 버튼
+      document.getElementById('btnReset').addEventListener('click', () => {
+        stopCelebration();
+        state.bgTheme = 'night';
+        state.snowEnabled = true;
+        state.treeColor = 'classic';
+        state.lightMode = 'warm';
+        state.topper = 'star';
+        state.garland = 'goldBeads';
+        state.selectedOrnament = 'baubleRed';
+        state.ornaments = [];
+        state.gifts = new Set(['red', 'green']);
+        document.body.setAttribute('data-theme', 'night');
+        renderAll();
+        showToast('트리를 처음 상태로 초기화했어요 🔄');
+      });
+
+      document.getElementById('btnComplete').addEventListener('click', startCelebration);
+      document.getElementById('btnCloseCelebration').addEventListener('click', stopCelebration);
+
+      // 트리 SVG 클릭/터치 이벤트
+      svgEl.addEventListener('click', handleTreeClick);
+    }
+
+    /* ============================================================
+       8. 자연스러운 다층 눈 내림 애니메이션 (고해상도 통합 Canvas)
+    ============================================================ */
+    const snowCanvas = document.getElementById('snowCanvas');
+    const snowCtx = snowCanvas.getContext('2d');
+    let snowflakes = [];
+    let snowViewW = window.innerWidth;
+    let snowViewH = window.innerHeight;
+    let snowTime = 0;
+
+    function resizeCanvases() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      snowViewW = window.innerWidth;
+      snowViewH = window.innerHeight;
+
+      snowCanvas.width = Math.floor(snowViewW * dpr);
+      snowCanvas.height = Math.floor(snowViewH * dpr);
+      snowCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      // 화면 크기가 커졌을 때 기존 눈송이가 한쪽에 몰리지 않도록 재배치
+      snowflakes.forEach(f => {
+        if (f.x > snowViewW) f.x = Math.random() * snowViewW;
+        if (f.y > snowViewH) f.y = Math.random() * snowViewH;
+      });
+
+      celebrationCanvas.width = window.innerWidth;
+      celebrationCanvas.height = window.innerHeight;
+    }
+
+    function createSingleFlake(randomY = true) {
+      // 3단계 원근 레이어 (0: 멀리서 천천히 내리는 잔눈, 1: 중간 눈, 2: 가까이서 포근하게 떨어지는 보송한 눈)
+      const layerRoll = Math.random();
+      const layer = layerRoll < 0.45 ? 0 : (layerRoll < 0.85 ? 1 : 2);
+
+      const radius = layer === 0
+        ? 1.2 + Math.random() * 1.1
+        : layer === 1
+          ? 2.2 + Math.random() * 1.4
+          : 3.5 + Math.random() * 1.8;
+
+      const speedY = layer === 0
+        ? 0.65 + Math.random() * 0.45
+        : layer === 1
+          ? 1.1 + Math.random() * 0.65
+          : 1.65 + Math.random() * 0.85;
+
+      return {
+        layer,
+        x: Math.random() * snowViewW,
+        y: randomY ? Math.random() * snowViewH : -12 - Math.random() * 30,
+        r: radius,
+        speedY,
+        windX: (Math.random() - 0.42) * (0.25 + layer * 0.15),
+        phase: Math.random() * Math.PI * 2,
+        swayFreq: 0.012 + Math.random() * 0.014,
+        swayAmp: 0.35 + layer * 0.32,
+        opacity: layer === 0
+          ? 0.42 + Math.random() * 0.25
+          : layer === 1
+            ? 0.68 + Math.random() * 0.24
+            : 0.78 + Math.random() * 0.2
+      };
+    }
+
+    function initSnow() {
+      const count = snowViewW < 640 ? 150 : 220;
+      snowflakes = Array.from({ length: count }, () => createSingleFlake(true));
+    }
+
+    function animateSnow() {
+      snowCtx.clearRect(0, 0, snowViewW, snowViewH);
+
+      if (state.snowEnabled) {
+        snowTime += 0.008;
+        const globalWind = Math.sin(snowTime) * 0.28;
+        const isDay = state.bgTheme === 'day';
+
+        for (let i = 0; i < snowflakes.length; i++) {
+          const f = snowflakes[i];
+          f.y += f.speedY;
+          f.phase += f.swayFreq;
+          f.x += f.windX + globalWind * (0.5 + f.layer * 0.35) + Math.sin(f.phase) * f.swayAmp;
+
+          // 화면 아래나 좌우 밖으로 벗어나면 위쪽에서 자연스럽게 재생성
+          if (f.y > snowViewH + 12) {
+            snowflakes[i] = createSingleFlake(false);
+            continue;
+          }
+          if (f.x > snowViewW + 14) f.x = -12;
+          if (f.x < -14) f.x = snowViewW + 12;
+
+          if (f.layer === 0) {
+            // 원경 잔눈: 가볍고 선명한 작은 입자
+            snowCtx.beginPath();
+            snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            snowCtx.fillStyle = isDay
+              ? `rgba(255, 255, 255, ${Math.min(1, f.opacity + 0.25)})`
+              : `rgba(255, 253, 248, ${f.opacity})`;
+            snowCtx.fill();
+          } else {
+            // 중경·근경 눈송이: 가장자리가 부드럽게 퍼지는 방사형 그라데이션으로 보송보송하게 표현
+            const grad = snowCtx.createRadialGradient(f.x, f.y, f.r * 0.15, f.x, f.y, f.r * 1.45);
+            const coreAlpha = isDay ? Math.min(1, f.opacity + 0.15) : f.opacity;
+            grad.addColorStop(0, `rgba(255, 255, 255, ${coreAlpha})`);
+            grad.addColorStop(0.55, isDay
+              ? `rgba(240, 249, 255, ${coreAlpha * 0.72})`
+              : `rgba(255, 252, 245, ${coreAlpha * 0.65})`);
+            grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+            snowCtx.beginPath();
+            snowCtx.arc(f.x, f.y, f.r * 1.45, 0, Math.PI * 2);
+            snowCtx.fillStyle = grad;
+            snowCtx.fill();
+          }
+        }
+      }
+
+      requestAnimationFrame(animateSnow);
+    }
+
+    /* ============================================================
+       9. 완성 축하 스파클 & 컨페티 애니메이션 (Canvas)
+    ============================================================ */
+    const celebrationCanvas = document.getElementById('celebrationCanvas');
+    const celCtx = celebrationCanvas.getContext('2d');
+    let particles = [];
+    let celebrationAnimId = null;
+
+    function spawnCelebrationParticles() {
+      const colors = ['#ffde59', '#ff6b6b', '#6bcb77', '#ffffff', '#ff9ebb', '#ffd166'];
+      for (let i = 0; i < 90; i++) {
+        particles.push({
+          x: Math.random() * celebrationCanvas.width,
+          y: -10 - Math.random() * celebrationCanvas.height * 0.5,
+          vx: (Math.random() - 0.5) * 2.4,
+          vy: 1.5 + Math.random() * 2.6,
+          size: 4 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.14,
+          isStar: Math.random() > 0.45
+        });
+      }
+    }
+
+    function drawStar(ctx, x, y, r, color) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      for (let i = 0; i < 5; i++) {
+        ctx.lineTo(Math.cos((18 + i * 72) * Math.PI / 180) * r, -Math.sin((18 + i * 72) * Math.PI / 180) * r);
+        ctx.lineTo(Math.cos((54 + i * 72) * Math.PI / 180) * (r * 0.45), -Math.sin((54 + i * 72) * Math.PI / 180) * (r * 0.45));
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function animateCelebration() {
+      if (!state.isCelebrating) {
+        celCtx.clearRect(0, 0, celebrationCanvas.width, celebrationCanvas.height);
+        return;
+      }
+      celCtx.clearRect(0, 0, celebrationCanvas.width, celebrationCanvas.height);
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vrot;
+        if (p.y > celebrationCanvas.height + 20) {
+          p.y = -15;
+          p.x = Math.random() * celebrationCanvas.width;
+        }
+        if (p.isStar) {
+          drawStar(celCtx, p.x, p.y, p.size, p.color);
+        } else {
+          celCtx.save();
+          celCtx.translate(p.x, p.y);
+          celCtx.rotate(p.rot);
+          celCtx.fillStyle = p.color;
+          celCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          celCtx.restore();
+        }
+      });
+      celebrationAnimId = requestAnimationFrame(animateCelebration);
+    }
+
+    function startCelebration() {
+      state.isCelebrating = true;
+      treeStage.classList.add('celebrating');
+      celebrationBanner.classList.add('show');
+      particles = [];
+      spawnCelebrationParticles();
+      if (celebrationAnimId) cancelAnimationFrame(celebrationAnimId);
+      animateCelebration();
+    }
+
+    function stopCelebration() {
+      state.isCelebrating = false;
+      treeStage.classList.remove('celebrating');
+      celebrationBanner.classList.remove('show');
+      if (celebrationAnimId) cancelAnimationFrame(celebrationAnimId);
+      celCtx.clearRect(0, 0, celebrationCanvas.width, celebrationCanvas.height);
+    }
+
+    /* ============================================================
+       10. 초기화 실행
+    ============================================================ */
+    function renderAll() {
+      renderTreeColors();
+      renderGarland();
+      renderLights();
+      renderTopper();
+      renderOrnaments();
+      renderGifts();
+      updateControlStates();
+    }
+
+    window.addEventListener('resize', resizeCanvases);
+    window.addEventListener('DOMContentLoaded', () => {
+      resizeCanvases();
+      initSnow();
+      animateSnow();
+      buildControls();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
